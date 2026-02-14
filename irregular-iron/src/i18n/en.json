@@ -1,0 +1,20 @@
+{
+  "welcome": "Welcome to Irregular Iron Blog",
+  "home": {
+    "title": "Home",
+    "description": "This is the home page of the blog."
+  },
+  "about": {
+    "title": "About",
+    "description": "Learn more about this blog and its purpose."
+  },
+  "404": {
+    "title": "404 Not Found",
+    "description": "Sorry, the page you are looking for does not exist."
+  },
+  "close": "Close",
+  "markdown": {
+    "loading": "Loading content...",
+    "error": "Error loading content."
+  }
+}

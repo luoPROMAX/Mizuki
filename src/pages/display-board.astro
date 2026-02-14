@@ -1,0 +1,104 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const title = "留言展示";
+---
+
+<MainGridLayout title={title}>
+  <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+    <div class="card-base z-10 px-9 py-6 relative w-full">
+      <div class="flex flex-col items-start justify-center mb-6">
+        <h1
+          class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative
+                 before:w-1 before:h-8 before:rounded-md before:bg-[var(--primary)]
+                 before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+        >
+          {title}
+        </h1>
+        <p class="text-sm text-black/60 dark:text-white/60 mt-2">
+          这里展示的是大家的公开留言。
+        </p>
+      </div>
+
+      <div id="messages-list" class="space-y-4 text-sm">
+        <p class="text-black/60 dark:text-white/60">正在加载留言...</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    async function loadMessages() {
+      const container = document.getElementById("messages-list");
+      if (!container) return;
+
+      try {
+        const res = await fetch("/api/messages");
+        if (!res.ok) {
+          container.innerHTML =
+            '<p class="text-red-500 text-sm">加载失败，请稍后重试。</p>';
+          return;
+        }
+
+        const data = await res.json();
+        const list = data.messages || [];
+
+        if (!list.length) {
+          container.innerHTML =
+            '<p class="text-black/60 dark:text-white/60 text-sm">还没有公开留言，快去留下第一条吧～</p>';
+          return;
+        }
+
+        container.innerHTML = "";
+        list.forEach((msg) => {
+          const item = document.createElement("div");
+          item.className =
+            "border border-black/10 dark:border-white/10 rounded-lg px-4 py-3 bg-black/5 dark:bg-white/5";
+
+          const date = new Date(msg.created_at).toLocaleString();
+
+          item.innerHTML = `
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-medium text-black/80 dark:text-white/80">${msg.name || "匿名"}</span>
+              <span class="text-xs text-black/50 dark:text-white/50">${date}</span>
+            </div>
+            <div class="text-sm text-black/80 dark:text-white/80 whitespace-pre-wrap break-words">
+              ${msg.content}
+            </div>
+          `;
+
+          container.appendChild(item);
+        });
+      } catch (e) {
+        console.error(e);
+        const container = document.getElementById("messages-list");
+        if (container) {
+          container.innerHTML =
+            '<p class="text-red-500 text-sm">网络异常，加载失败。</p>';
+        }
+      }
+    }
+
+    // 首次加载
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", loadMessages);
+    } else {
+      loadMessages();
+    }
+
+    // Swup 页面切换后重新加载
+    document.addEventListener('swup:contentReplaced', () => {
+      setTimeout(loadMessages, 50);
+    });
+    document.addEventListener('swup:pageView', () => {
+      setTimeout(loadMessages, 50);
+    });
+
+    // Astro 导航事件
+    document.addEventListener('astro:page-load', () => {
+      setTimeout(loadMessages, 50);
+    });
+    document.addEventListener('astro:after-swap', () => {
+      setTimeout(loadMessages, 50);
+    });
+  </script>
+</MainGridLayout>

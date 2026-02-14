@@ -1,0 +1,20 @@
+{
+  "welcome": "欢迎来到不规则铁博客",
+  "home": {
+    "title": "首页",
+    "description": "这是博客的首页，展示最新的文章和动态。"
+  },
+  "about": {
+    "title": "关于我们",
+    "description": "了解更多关于这个博客的信息。"
+  },
+  "404": {
+    "title": "页面未找到",
+    "description": "抱歉，您访问的页面不存在。"
+  },
+  "close": "关闭",
+  "markdown": {
+    "loading": "加载中...",
+    "error": "加载Markdown内容时出错。"
+  }
+}

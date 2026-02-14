@@ -1,0 +1,24 @@
+{
+  "name": "irregular-iron",
+  "version": "1.0.0",
+  "description": "A blog project based on Mizuk with i18n support and markdown rendering.",
+  "main": "src/main.ts",
+  "scripts": {
+    "serve": "vite",
+    "build": "vite build",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "vue": "^3.0.0",
+    "vue-router": "^4.0.0",
+    "markdown-it": "^12.0.0",
+    "vue-i18n": "^9.0.0"
+  },
+  "devDependencies": {
+    "vite": "^2.0.0",
+    "typescript": "^4.0.0",
+    "eslint": "^7.0.0",
+    "eslint-plugin-vue": "^7.0.0"
+  },
+  "license": "MIT"
+}
